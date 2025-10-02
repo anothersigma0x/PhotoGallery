@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Photo Gallery</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f4f4f4;
+        text-align: center;
+      }
+      nav {
+        margin-bottom: 20px;
+      }
+      button {
+        padding: 10px 20px;
+        margin: 0 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background-color: #0056b3;
+      }
+      main {
+        background-color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 5px;
+      }
+      ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      li {
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        padding: 5px 10px;
+        margin: 5px;
+        border-radius: 15px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <button onclick="goPrevious()">Previous</button>
+      <button onclick="goNext()">Next</button>
+    </nav>
+    <main id="photo">
+      <h1 id="title">Vacation</h1>
+      <img id="image" src="https://mimo.app/i/beach.png" width="200">
+      <ul id="keywords">
+        <li>beach</li>
+        <li>ocean</li>
+      </ul>
+    </main>
+    <script>
+      const photos = [
+        { title: "Vacation", src: "https://mimo.app/i/beach.png", keywords: ["beach", "ocean"] },
+        { title: "Rome", src: "https://mimo.app/i/colosseum.png", keywords: ["colosseum", "rome", "history"] }
+      ];
+      let currentIndex = 0;
+      const titleElement = document.getElementById("title");
+      const imageElement = document.getElementById("image");
+      const keywordsElement = document.getElementById("keywords");
+
+      function updatePhoto() {
+        const photo = photos[currentIndex];
+        titleElement.innerHTML = photo.title;
+        imageElement.src = photo.src;
+        keywordsElement.innerHTML = photo.keywords.map(kw => `<li>${kw}</li>`).join('');
+      }
+
+      function goPrevious() {
+        currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+        updatePhoto();
+      }
+
+      function goNext() {
+        currentIndex = (currentIndex + 1) % photos.length;
+        updatePhoto();
+      }
+
+      // Inicializar la primera foto
+      updatePhoto();
+    </script>
+  </body>
+</html>
